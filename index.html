@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Trading Beyond Borders</title>
+
+  <!-- Fonts & Grid -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/purecss@3.0.0/build/pure-min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/purecss@3.0.0/build/grids-responsive-min.css" />
+
+  <!-- Theme -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Vega Stack -->
+  <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+</head>
+
+<body>
+  <div class="page">
+    <!-- HEADER -->
+    <header class="titleFrame">
+      <div>
+        <h1>Trading Beyond Borders</h1>
+        <p class="tagline">Exploring Australia’s Trade Activity (2014–2024)</p>
+        <p class="byline">Shlok Trivedi · FIT3179 · Student ID: 33639191</p>
+      </div>
+    </header>
+
+    <!-- GLOBAL CONTROLS -->
+    <section class="chartFrame" style="margin-top: 14px;">
+      <div class="pure-g" style="align-items:center; justify-content:center; gap:24px;">
+        <div class="pure-u-1 pure-u-md-1-3">
+          <label class="inter" for="yearSlider"><strong>Year:</strong></label>
+          <input id="yearSlider" type="range" min="2014" max="2024" step="1" value="2024"
+                 style="width:100%; margin-top:6px;" />
+          <div id="yearValue" class="inter" style="text-align:center; margin-top:4px;">2024</div>
+        </div>
+        <div class="pure-u-1 pure-u-md-1-3">
+          <label class="inter" for="tradeType"><strong>Trade Direction:</strong></label>
+          <select id="tradeType" class="inter" style="width:100%;padding:8px;border-radius:8px;margin-top:6px;">
+            <option selected>Exports</option>
+            <option>Imports</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAP -->
+    <section class="subheadingFrame">
+      <h2>Australia’s Trade Partners — Interactive Map</h2>
+    </section>
+    <section class="chartFrame">
+      <h3 class="chartTitle">Trade Destinations (A$ Billion)</h3>
+      <div id="map" class="viz"></div>
+      <p class="caption inter">Use the global controls above to explore how Australia’s trade value changes by partner country across 2014–2024.</p>
+    </section>
+
+    <!-- TRADE TRENDS OVER TIME -->
+    <section class="subheadingFrame">
+      <h2>Trade Trends Over Time</h2>
+    </section>
+    <section class="chartFrame">
+      <h3 class="chartTitle">Partner Trends (2014–2024)</h3>
+      <div id="timeseries" class="viz"></div>
+      <p class="caption inter">Each line represents a key trading partner. Observe how Australia’s exports and imports evolved across the decade.</p>
+    </section>
+
+    <!-- TOP COMMODITIES -->
+    <section class="subheadingFrame">
+      <h2>Top Commodities (Dynamic by Year)</h2>
+    </section>
+    <section class="chartFrame">
+      <h3 class="chartTitle">Top 10 Commodities — Based on Selected Year</h3>
+      <div id="topcommodities" class="viz"></div>
+      <p class="caption inter">Displays the top 10 Australian export or import commodities for the selected year, dynamically updated via controls above.</p>
+    </section>
+
+    <!-- PORTS -->
+    <section class="subheadingFrame">
+      <h2>Trade Flow to Australian Ports</h2>
+    </section>
+    <section class="chartFrame">
+      <h3 class="chartTitle">Major Ports — Imports & Exports</h3>
+      <div id="portsmap" class="viz"></div>
+      <p class="caption inter">Visualises the distribution of Australia’s trade flow through major maritime ports. Circle size represents trade value (A$ Billion).</p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="creditsFrame inter">
+      <p><strong>Sources:</strong> ABS · DFAT </p>
+      <p>Created by <strong>Shlok Trivedi</strong> for FIT3179 — Data Visualisation 2</p>
+    </footer>
+  </div>
+
+  <!-- Link to main Vega script -->
+  <script src="scripts/vega_lite_vis.js"></script>
+</body>
+</html>
